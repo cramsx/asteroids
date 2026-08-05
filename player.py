@@ -29,7 +29,6 @@ class Player(CircleShape):
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
-
         if keys[pygame.K_a]:
             self.rotate(-1*dt)
         if keys[pygame.K_d]:
