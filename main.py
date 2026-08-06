@@ -1,8 +1,12 @@
-from constants import *
-from circleshape import *
-from player import *
+from constants import *  # type: ignore[import-not-found]
+from circleshape import *  # type: ignore[import-not-found]
+from player import *  # type: ignore[import-not-found]
+from asteroid import *  # type: ignore[import-not-found]
+from asteroidfield import AsteroidField  # type: ignore[import-not-found]
+from logger import log_state  # type: ignore[import-not-found]
+
 import pygame
-from logger import log_state
+
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -10,11 +14,18 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    clock = pygame.time.Clock() 
+    clock = pygame.time.Clock()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable,)
+
     p1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2), PLAYER_RADIUS)
+    asteroid_field_object = AsteroidField()
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -23,10 +34,10 @@ def main():
         dt = clock.tick(60) / 1000
         screen.fill("black")
         for sprite in drawable:
-            sprite.draw(screen)  
-        updatable.update(dt)      
+            sprite.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
+
 
 if __name__ == "__main__":
     main()
-

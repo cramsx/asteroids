@@ -1,9 +1,11 @@
-# from circleshape import CircleShape
-# import circleshape
-import pygame
-from circleshape import *
-from player import *
-from constants import *
+import pygame  # type: ignore[import-not-found]
+
+try:
+    from .circleshape import *  # type: ignore[import-not-found]
+    from .constants import *  # type: ignore[import-not-found]
+except ImportError:
+    from circleshape import *  # type: ignore[import-not-found]
+    from constants import *  # type: ignore[import-not-found]
 
 
 class Player(CircleShape):

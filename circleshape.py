@@ -1,4 +1,4 @@
-import pygame
+import pygame  # type: ignore[import-not-found]
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
