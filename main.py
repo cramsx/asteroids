@@ -4,7 +4,9 @@ from player import *  # type: ignore[import-not-found]
 from asteroid import *  # type: ignore[import-not-found]
 from asteroidfield import AsteroidField  # type: ignore[import-not-found]
 from logger import log_state  # type: ignore[import-not-found]
+from logger import log_event
 
+import sys
 import pygame
 
 
@@ -36,6 +38,11 @@ def main():
         for sprite in drawable:
             sprite.draw(screen)
         updatable.update(dt)
+        for aster in asteroids:
+            if aster.collides_with(p1):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         pygame.display.flip()
 
 
