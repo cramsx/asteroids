@@ -1,3 +1,4 @@
+from shot import Shot
 import pygame  # type: ignore[import-not-found]
 
 try:
@@ -22,7 +23,6 @@ class Player(CircleShape):
         return [a, b, c]
 
     def draw (self, screen: pygame.Surface):
-        # polygon(surface, color, points) -> Rect
         player_triangle = self.triangle()
         pygame.draw.polygon(screen, "white", player_triangle, LINE_WIDTH)
 
@@ -38,10 +38,20 @@ class Player(CircleShape):
         if keys[pygame.K_w]:
             self.move(dt)
         if keys[pygame.K_s]:
-            self.move(-1*dt)            
+            self.move(-1*dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()          
 
     def move(self, dt: float) -> None:
         unit_vector = pygame.Vector2(0, 1)
         rotated_vector = unit_vector.rotate(self.rotation)
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
+
+    def shoot(self) -> None:
+        bullet = Shot(self.position.x, self.position.y)
+        base_trajectory = pygame.math.Vector2(0,1) * PLAYER_SHOOT_SPEED
+        trajectory = pygame.math.Vector2.rotate(base_trajectory, self.rotation)
+        bullet.velocity = trajectory
+
+
