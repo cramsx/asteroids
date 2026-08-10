@@ -50,7 +50,8 @@ def main():
             for shoot in shots:
                 if aster.collides_with(shoot):
                     log_event("asteroid_shot")
-                    pygame.sprite.Sprite.kill(aster)
+                    #pygame.sprite.Sprite.kill(aster)
+                    Asteroid.split(aster)
                     pygame.sprite.Sprite.kill(shoot)
         pygame.display.flip()
 
